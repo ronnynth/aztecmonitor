@@ -328,6 +328,7 @@ func (chain *AztecCheckerImpl) updateMetrics(status float64, hostIP, nodeVersion
 }
 
 func (chain *AztecCheckerImpl) RunCheck() {
+	chain.updateNodeInfo()
 	chain.checkNodeStatus()
 	chain.checkL2Tips()
 	chain.checkL1Balance()
@@ -338,8 +339,7 @@ func (chain *AztecCheckerImpl) RunCheck() {
 func (chain *AztecCheckerImpl) subscribe() {
 	ticker := base.CheckSecondToTicker(chain.CheckSecond, 30)
 	defer ticker.Stop()
-
-	chain.updateNodeInfo()
+	
 	chain.RunCheck()
 
 	for {
